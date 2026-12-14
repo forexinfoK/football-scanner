@@ -1,4 +1,4 @@
-const CACHE = 'football-webapp-login-v5';
+const CACHE = 'football-webapp-login-v6';
 const FILES = ['./','./index.html','./style.css','./app.js','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)));
