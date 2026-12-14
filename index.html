@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><meta name="description" content="Football Scanner – Tipps und Auswertung">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css"><title>Football Scanner</title>
+</head>
+<body>
+<header><div class="brand"><span class="ball">⚽</span><div><h1>FOOTBALL SCANNER</h1><p>Dein persönliches Tipp-Dashboard</p></div></div><span id="connection" class="status offline">Nicht verbunden</span></header>
+<main>
+<section id="connect" class="panel">
+<h2>Verbindung einrichten</h2><p class="muted">Hier wird die sichere Verbindung zu deinem Scanner-PC eingetragen. Die Zugangsdaten werden nur in dieser Browser-Sitzung gespeichert.</p>
+<label>Scanner-Adresse (HTTPS)<input id="apiUrl" type="url" placeholder="https://dein-tunnel.example" autocomplete="url"></label>
+<label>Zugangsschlüssel<input id="apiToken" type="password" placeholder="Zugangsschlüssel vom PC" autocomplete="off"></label>
+<div class="actions"><button id="connectBtn">Verbinden</button></div><p id="connectMessage" class="hint"></p>
+</section>
+<div id="dashboard" hidden>
+<section class="stats-grid">
+<article class="stat"><span>Tipps gesamt</span><strong id="settled">–</strong></article>
+<article class="stat"><span>Trefferquote</span><strong id="hitRate">–</strong></article>
+<article class="stat"><span>Gewinn / Verlust</span><strong id="profit">–</strong></article>
+<article class="stat"><span>Offene Tipps</span><strong id="pending">–</strong></article>
+</section>
+<section class="panel"><div class="panel-head"><div><h2>Scanner-Steuerung</h2><p class="muted">Analyse täglich um 09:00 Uhr · Europe/Vienna</p></div><span class="pill">Max. 5 Tipps · Quote 1,20–1,80</span></div>
+<div class="actions"><button id="scanBtn">Jetzt analysieren</button><button id="resultsBtn" class="secondary">Ergebnisse prüfen</button></div><p id="actionMessage" class="hint"></p><p id="quota" class="muted small"></p></section>
+<section class="panel"><h2>Letzte Tipps</h2><div id="tips" class="empty">Noch keine Tipps geladen.</div></section>
+<section class="panel"><h2>Statistik</h2><p id="record" class="muted">Noch keine abgeschlossenen Tipps.</p><div id="byType"></div></section>
+<section class="panel"><h2>Letzte Analysen</h2><div id="scans" class="empty">Noch keine Analysen.</div></section>
+<div class="actions bottom"><button id="refreshBtn" class="secondary">Aktualisieren</button><button id="disconnectBtn" class="ghost">Abmelden</button></div>
+</div>
+<footer>Football Scanner · Signale und Auswertung – keine automatischen Wetten.</footer>
+</main><script src="app.js"></script>
+</body></html>
