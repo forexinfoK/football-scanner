@@ -7,6 +7,22 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }[c]));
 
+
+function formatKickoff(value) {
+  if (!value) return 'Anstoßzeit nicht verfügbar';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return 'Anstoßzeit nicht verfügbar';
+  return new Intl.DateTimeFormat('de-AT', {
+    timeZone: 'Europe/Vienna',
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: '2-digit'
+  }).format(date) + ' Uhr';
+}
+
 function connected(value) {
   $('connection').textContent = value ? 'Angemeldet' : 'Nicht angemeldet';
   $('connection').className = 'status ' + (value ? 'online' : 'offline');
@@ -124,6 +140,7 @@ async function loadTips() {
   $('tips').innerHTML = rows.length
     ? rows.map(t => `<div class="tip">
         <strong>${esc(t.home)} – ${esc(t.away)}</strong>
+        <div class="detail">📅 ${esc(formatKickoff(t.kickoff))}</div>
         <div>${esc(t.league)} · ${esc(t.type)}: <b>${esc(t.pick)} @ ${Number(t.odds).toFixed(2)}</b></div>
         <div class="detail">${esc(t.bookmakers)} Buchmacher · ${esc(t.risk)} · ${esc(t.result)} · Einsatz ${Number(t.stake_eur || 2).toFixed(2)} €</div>
         ${tipControls(t)}
