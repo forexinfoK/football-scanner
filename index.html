@@ -7,17 +7,18 @@
 <link rel="stylesheet" href="style.css"><title>Football Scanner</title>
 </head>
 <body>
-<header><div class="brand"><span class="ball">⚽</span><div><h1>FOOTBALL SCANNER</h1><p>Dein persönliches Tipp-Dashboard</p></div></div><span id="connection" class="status offline">Nicht verbunden</span></header>
+<header><div class="brand"><span class="ball">⚽</span><div><h1>FOOTBALL SCANNER</h1><p>Dein persönliches Tipp-Dashboard</p></div></div><span id="connection" class="status offline">Nicht angemeldet</span></header>
 <main>
-<section id="connect" class="panel">
-<h2>Verbindung einrichten</h2><p class="muted">Hier wird die sichere Verbindung zu deinem Scanner-PC eingetragen. Die Zugangsdaten werden nur in dieser Browser-Sitzung gespeichert.</p>
-<label>Scanner-Adresse (HTTPS)<input id="apiUrl" type="url" placeholder="https://dein-tunnel.example" autocomplete="url"></label>
-<label>Zugangsschlüssel<input id="apiToken" type="password" placeholder="Zugangsschlüssel vom PC" autocomplete="off"></label>
-<div class="actions"><button id="connectBtn">Verbinden</button></div><p id="connectMessage" class="hint"></p>
+<section id="connect" class="panel auth-panel">
+<h2>Anmeldung</h2><p class="muted">Melde dich mit deiner E-Mail-Adresse und deinem Passwort an.</p>
+<label class="server-label">Scanner-Adresse <span>(nur beim ersten Einrichten je Gerät)</span><input id="apiUrl" type="url" placeholder="https://deine-scanner-adresse" autocomplete="url"></label>
+<label>E-Mail-Adresse<input id="loginEmail" type="email" placeholder="name@beispiel.at" autocomplete="username" required></label>
+<label>Passwort<input id="loginPassword" type="password" placeholder="Dein Passwort" autocomplete="current-password" required></label>
+<div class="actions"><button id="loginBtn">Anmelden</button></div><p id="connectMessage" class="hint" role="status"></p>
 </section>
 <div id="dashboard" hidden>
 <section class="stats-grid">
-<article class="stat"><span>Tipps gesamt</span><strong id="settled">–</strong></article>
+<article class="stat"><span>Abgerechnete Tipps</span><strong id="settled">–</strong></article>
 <article class="stat"><span>Trefferquote</span><strong id="hitRate">–</strong></article>
 <article class="stat"><span>Gewinn / Verlust</span><strong id="profit">–</strong></article>
 <article class="stat"><span>Offene Tipps</span><strong id="pending">–</strong></article>
